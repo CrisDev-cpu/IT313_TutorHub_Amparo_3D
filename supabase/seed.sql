@@ -1,0 +1,131 @@
+-- =========================================
+-- TUTORHUB SAMPLE TUTORING SESSIONS
+-- =========================================
+
+insert into sessions (
+  subject,
+  tutor,
+  category,
+  description,
+  day,
+  start_time,
+  end_time,
+  room,
+  lat,
+  lng,
+  seats,
+  color
+)
+values
+(
+  'Data Structures',
+  'Ana Cruz',
+  'Programming',
+  'Learn data structures.',
+  'Mon',
+  '15:00',
+  '16:30',
+  'ICT Building, Lab 2',
+  8.4542,
+  124.6319,
+  5,
+  '#7C3AED'
+),
+(
+  'Web Development',
+  'Mark Santos',
+  'Programming',
+  'Learn HTML, CSS, and JavaScript fundamentals.',
+  'Tue',
+  '09:00',
+  '10:30',
+  'ICT Building, Lab 1',
+  8.4542,
+  124.6319,
+  8,
+  '#8B5CF6'
+),
+(
+  'Calculus',
+  'Maria Reyes',
+  'Math',
+  'Practice limits, derivatives, and integration.',
+  'Mon',
+  '10:00',
+  '11:30',
+  'Room 201',
+  8.4542,
+  124.6319,
+  6,
+  '#2563EB'
+),
+(
+  'Discrete Mathematics',
+  'John Garcia',
+  'Math',
+  'Understand logic, sets, and mathematical reasoning.',
+  'Wed',
+  '13:00',
+  '14:30',
+  'Room 202',
+  8.4542,
+  124.6319,
+  7,
+  '#2563EB'
+),
+(
+  'General Physics',
+  'Sarah Mendoza',
+  'Science',
+  'Explore motion, forces, and energy.',
+  'Thu',
+  '10:00',
+  '11:30',
+  'Science Laboratory',
+  8.4542,
+  124.6319,
+  5,
+  '#16A34A'
+),
+(
+  'English Communication',
+  'Angela Ramos',
+  'Languages',
+  'Improve English speaking and writing skills.',
+  'Fri',
+  '09:00',
+  '10:30',
+  'Room 103',
+  8.4542,
+  124.6319,
+  10,
+  '#DB2777'
+),
+(
+  'Entrepreneurship',
+  'Daniel Flores',
+  'Business',
+  'Learn business planning and entrepreneurship.',
+  'Fri',
+  '13:00',
+  '14:30',
+  'Room 301',
+  8.4542,
+  124.6319,
+  8,
+  '#D97706'
+),
+(
+  'Database Management',
+  'Kevin Lopez',
+  'Programming',
+  'Practice SQL queries and database design.',
+  'Sat',
+  '09:00',
+  '11:00',
+  'ICT Building, Lab 3',
+  8.4542,
+  124.6319,
+  6,
+  '#7C3AED'
+);
