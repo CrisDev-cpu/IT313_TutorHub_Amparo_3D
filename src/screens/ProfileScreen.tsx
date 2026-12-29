@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { colors } from '@/theme/colors';
+import { useState } from "react";
+import { colors } from "@/theme/colors";
 
 import {
   View,
@@ -10,20 +10,20 @@ import {
   ActivityIndicator,
   Image,
   ScrollView,
-} from 'react-native';
+} from "react-native";
 
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons } from "@expo/vector-icons";
 
-import { useAuth } from '@/context/AuthContext';
-import { signOut } from '@/services/authApi';
+import { useAuth } from "@/context/AuthContext";
+import { signOut } from "@/services/authApi";
 
 import {
   pickProfilePhoto,
   takeProfilePhoto,
   saveProfilePhoto,
-} from '@/services/device';
+} from "@/services/device";
 
-import { useProfileStore } from '@/store/useProfileStore';
+import { useProfileStore } from "@/store/useProfileStore";
 
 export default function ProfileScreen() {
   const { session } = useAuth();
@@ -34,22 +34,16 @@ export default function ProfileScreen() {
   const [updatingPhoto, setUpdatingPhoto] = useState(false);
 
   const photoUri = useProfileStore((state) =>
-    userId ? state.photos[userId] : undefined
+    userId ? state.photos[userId] : undefined,
   );
 
-  const setPhoto = useProfileStore(
-    (state) => state.setPhoto
-  );
+  const setPhoto = useProfileStore((state) => state.setPhoto);
 
-  const removePhoto = useProfileStore(
-    (state) => state.removePhoto
-  );
+  const removePhoto = useProfileStore((state) => state.removePhoto);
 
   const isBusy = loggingOut || updatingPhoto;
 
-  const handlePhoto = async (
-    source: 'gallery' | 'camera'
-  ) => {
+  const handlePhoto = async (source: "gallery" | "camera") => {
     if (!userId || isBusy) {
       return;
     }
@@ -58,7 +52,7 @@ export default function ProfileScreen() {
 
     try {
       const uri =
-        source === 'gallery'
+        source === "gallery"
           ? await pickProfilePhoto()
           : await takeProfilePhoto();
 
@@ -71,10 +65,10 @@ export default function ProfileScreen() {
       setPhoto(userId, savedUri);
     } catch (error) {
       Alert.alert(
-        'Photo Update Failed',
+        "Photo Update Failed",
         error instanceof Error
           ? error.message
-          : 'Unable to update your profile photo.'
+          : "Unable to update your profile photo.",
       );
     } finally {
       setUpdatingPhoto(false);
@@ -87,19 +81,19 @@ export default function ProfileScreen() {
     }
 
     Alert.alert(
-      'Remove Photo',
-      'Are you sure you want to remove your profile photo?',
+      "Remove Photo",
+      "Are you sure you want to remove your profile photo?",
       [
         {
-          text: 'Cancel',
-          style: 'cancel',
+          text: "Cancel",
+          style: "cancel",
         },
         {
-          text: 'Remove',
-          style: 'destructive',
+          text: "Remove",
+          style: "destructive",
           onPress: () => removePhoto(userId),
         },
-      ]
+      ],
     );
   };
 
@@ -108,36 +102,32 @@ export default function ProfileScreen() {
       return;
     }
 
-    Alert.alert(
-      'Log out',
-      'Are you sure you want to log out?',
-      [
-        {
-          text: 'Cancel',
-          style: 'cancel',
-        },
-        {
-          text: 'Log out',
-          style: 'destructive',
-          onPress: async () => {
-            setLoggingOut(true);
+    Alert.alert("Log out", "Are you sure you want to log out?", [
+      {
+        text: "Cancel",
+        style: "cancel",
+      },
+      {
+        text: "Log out",
+        style: "destructive",
+        onPress: async () => {
+          setLoggingOut(true);
 
-            try {
-              await signOut();
-            } catch (error) {
-              Alert.alert(
-                'Logout Failed',
-                error instanceof Error
-                  ? error.message
-                  : 'Unable to log out. Please try again.'
-              );
-            } finally {
-              setLoggingOut(false);
-            }
-          },
+          try {
+            await signOut();
+          } catch (error) {
+            Alert.alert(
+              "Logout Failed",
+              error instanceof Error
+                ? error.message
+                : "Unable to log out. Please try again.",
+            );
+          } finally {
+            setLoggingOut(false);
+          }
         },
-      ]
-    );
+      },
+    ]);
   };
 
   return (
@@ -155,30 +145,21 @@ export default function ProfileScreen() {
               accessibilityLabel="Student profile photo"
             />
           ) : (
-            <Ionicons
-              name="person"
-              size={48}
-             color={colors.white}
-            />
+            <Ionicons name="person" size={48} color={colors.white} />
           )}
         </View>
 
-        <Text style={styles.name}>
-          Student
-        </Text>
+        <Text style={styles.name}>Student</Text>
 
-        <Text style={styles.subtitle}>
-          TutorHub Student Account
-        </Text>
+        <Text style={styles.subtitle}>TutorHub Student Account</Text>
 
         <View style={styles.photoActions}>
           <Pressable
             style={({ pressed }) => [
               styles.photoButton,
-              (pressed || isBusy) &&
-                styles.disabledButton,
+              (pressed || isBusy) && styles.disabledButton,
             ]}
-            onPress={() => handlePhoto('gallery')}
+            onPress={() => handlePhoto("gallery")}
             disabled={isBusy}
             accessibilityRole="button"
             accessibilityLabel="Choose profile photo from gallery"
@@ -189,18 +170,15 @@ export default function ProfileScreen() {
               color={colors.primaryDark}
             />
 
-            <Text style={styles.photoButtonText}>
-              Choose Photo
-            </Text>
+            <Text style={styles.photoButtonText}>Choose Photo</Text>
           </Pressable>
 
           <Pressable
             style={({ pressed }) => [
               styles.photoButton,
-              (pressed || isBusy) &&
-                styles.disabledButton,
+              (pressed || isBusy) && styles.disabledButton,
             ]}
-            onPress={() => handlePhoto('camera')}
+            onPress={() => handlePhoto("camera")}
             disabled={isBusy}
             accessibilityRole="button"
             accessibilityLabel="Take profile photo using camera"
@@ -211,22 +189,15 @@ export default function ProfileScreen() {
               color={colors.primaryDark}
             />
 
-            <Text style={styles.photoButtonText}>
-              Take Photo
-            </Text>
+            <Text style={styles.photoButtonText}>Take Photo</Text>
           </Pressable>
         </View>
 
         {updatingPhoto && (
           <View style={styles.photoLoading}>
-            <ActivityIndicator
-              size="small"
-              color="#0F172A"
-            />
+            <ActivityIndicator size="small" color="#0F172A" />
 
-            <Text style={styles.loadingText}>
-              Updating photo...
-            </Text>
+            <Text style={styles.loadingText}>Updating photo...</Text>
           </View>
         )}
 
@@ -234,23 +205,16 @@ export default function ProfileScreen() {
           <Pressable
             style={({ pressed }) => [
               styles.removePhotoButton,
-              (pressed || isBusy) &&
-                styles.disabledButton,
+              (pressed || isBusy) && styles.disabledButton,
             ]}
             onPress={handleRemovePhoto}
             disabled={isBusy}
             accessibilityRole="button"
             accessibilityLabel="Remove profile photo"
           >
-            <Ionicons
-              name="trash-outline"
-              size={18}
-              color={colors.error}
-            />
+            <Ionicons name="trash-outline" size={18} color={colors.error} />
 
-            <Text style={styles.removePhotoText}>
-              Remove Photo
-            </Text>
+            <Text style={styles.removePhotoText}>Remove Photo</Text>
           </Pressable>
         )}
 
@@ -280,7 +244,7 @@ export default function ProfileScreen() {
             <Text style={styles.label}>Email</Text>
 
             <Text style={styles.value}>
-              {session?.user.email ?? 'Not signed in'}
+              {session?.user.email ?? "Not signed in"}
             </Text>
           </View>
         </View>
@@ -288,8 +252,7 @@ export default function ProfileScreen() {
         <Pressable
           style={({ pressed }) => [
             styles.logoutButton,
-            (pressed || isBusy) &&
-              styles.disabledButton,
+            (pressed || isBusy) && styles.disabledButton,
           ]}
           onPress={handleLogout}
           disabled={isBusy}
@@ -297,27 +260,18 @@ export default function ProfileScreen() {
           accessibilityLabel="Log out"
         >
           {loggingOut ? (
-            <ActivityIndicator
-              size="small"
-              color={colors.white}
-            />
+            <ActivityIndicator size="small" color={colors.white} />
           ) : (
-            <Ionicons
-              name="log-out-outline"
-              size={22}
-              color={colors.white}
-            />
+            <Ionicons name="log-out-outline" size={22} color={colors.white} />
           )}
 
           <Text style={styles.logoutText}>
-            {loggingOut ? 'Logging out...' : 'Log out'}
+            {loggingOut ? "Logging out..." : "Log out"}
           </Text>
         </Pressable>
       </View>
 
-      <Text style={styles.footer}>
-       TutorHub | Learn together. Grow together.
-      </Text>
+      <Text style={styles.footer}>TutorHub | A Campus Peer Tutoring App</Text>
     </ScrollView>
   );
 }
@@ -325,7 +279,7 @@ export default function ProfileScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-   backgroundColor: colors.background,
+    backgroundColor: colors.background,
   },
 
   content: {
@@ -335,9 +289,9 @@ const styles = StyleSheet.create({
 
   card: {
     backgroundColor: colors.surface,
-   borderRadius: 24,
+    borderRadius: 24,
     padding: 24,
-    alignItems: 'center',
+    alignItems: "center",
   },
 
   avatar: {
@@ -345,21 +299,21 @@ const styles = StyleSheet.create({
     height: 96,
     borderRadius: 48,
     backgroundColor: colors.primaryDark,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     marginBottom: 16,
-    overflow: 'hidden',
+    overflow: "hidden",
   },
 
   avatarImage: {
-    width: '100%',
-    height: '100%',
-    resizeMode: 'cover',
+    width: "100%",
+    height: "100%",
+    resizeMode: "cover",
   },
 
   name: {
     fontSize: 24,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     color: colors.text,
   },
 
@@ -370,35 +324,35 @@ const styles = StyleSheet.create({
   },
 
   photoActions: {
-    width: '100%',
-    flexDirection: 'row',
+    width: "100%",
+    flexDirection: "row",
     gap: 10,
     marginTop: 20,
   },
 
   photoButton: {
     flex: 1,
-   backgroundColor: colors.background,
+    backgroundColor: colors.background,
     borderWidth: 1,
     borderColor: colors.border,
     borderRadius: 12,
     paddingVertical: 12,
     paddingHorizontal: 6,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
     gap: 6,
   },
 
   photoButtonText: {
     fontSize: 12,
-    fontWeight: '600',
+    fontWeight: "600",
     color: colors.text,
   },
 
   photoLoading: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 8,
     marginTop: 14,
   },
@@ -409,9 +363,9 @@ const styles = StyleSheet.create({
   },
 
   removePhotoButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
     gap: 6,
     padding: 10,
     marginTop: 8,
@@ -419,21 +373,21 @@ const styles = StyleSheet.create({
 
   removePhotoText: {
     fontSize: 13,
-    fontWeight: '600',
+    fontWeight: "600",
     color: colors.error,
   },
 
   divider: {
     height: 1,
     backgroundColor: colors.border,
-    width: '100%',
+    width: "100%",
     marginVertical: 24,
   },
 
   infoRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    width: '100%',
+    flexDirection: "row",
+    alignItems: "center",
+    width: "100%",
     marginBottom: 20,
     gap: 14,
   },
@@ -444,31 +398,31 @@ const styles = StyleSheet.create({
 
   label: {
     fontSize: 13,
-    color: '#64748B',
+    color: "#64748B",
     marginBottom: 4,
   },
 
   value: {
     fontSize: 16,
-    fontWeight: '500',
-    color: '#0F172A',
+    fontWeight: "500",
+    color: "#0F172A",
   },
 
   logoutButton: {
     backgroundColor: colors.error,
     borderRadius: 12,
     padding: 16,
-    width: '100%',
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
+    width: "100%",
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
     gap: 10,
     marginTop: 12,
   },
 
   logoutText: {
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: "600",
     color: colors.white,
   },
 
@@ -479,7 +433,7 @@ const styles = StyleSheet.create({
   footer: {
     fontSize: 13,
     color: colors.textSecondary,
-    textAlign: 'center',
+    textAlign: "center",
     marginTop: 24,
   },
 });

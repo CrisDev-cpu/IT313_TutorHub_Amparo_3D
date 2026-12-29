@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { colors } from '@/theme/colors';
+import { useState } from "react";
+import { colors } from "@/theme/colors";
 
 import {
   View,
@@ -12,47 +12,33 @@ import {
   Keyboard,
   Alert,
   ActivityIndicator,
-} from 'react-native';
+} from "react-native";
 
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons } from "@expo/vector-icons";
 
-import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import type { RootStackParamList } from '@/navigation/types';
+import type { NativeStackScreenProps } from "@react-navigation/native-stack";
+import type { RootStackParamList } from "@/navigation/types";
 
-import {
-  useSession,
-  useSessions,
-} from '@/hooks/useSessions';
+import { useSession, useSessions } from "@/hooks/useSessions";
 
-import { useBookings } from '@/hooks/useBookings';
-import { useBookSession } from '@/hooks/useBookSession';
-import { hasConflict } from '@/utils/hasConflict';
+import { useBookings } from "@/hooks/useBookings";
+import { useBookSession } from "@/hooks/useBookSession";
+import { hasConflict } from "@/utils/hasConflict";
 
-import FormField from '@/components/FormField';
-import StatusView from '@/components/StatusView';
+import FormField from "@/components/FormField";
+import StatusView from "@/components/StatusView";
 
-type Props = NativeStackScreenProps<
-  RootStackParamList,
-  'BookSession'
->;
+type Props = NativeStackScreenProps<RootStackParamList, "BookSession">;
 
 type FormErrors = {
   studentId?: string;
   topic?: string;
 };
 
-export default function BookSessionScreen({
-  route,
-  navigation,
-}: Props) {
+export default function BookSessionScreen({ route, navigation }: Props) {
   const { sessionId } = route.params;
 
-  const {
-    session,
-    loading,
-    error,
-    refresh,
-  } = useSession(sessionId);
+  const { session, loading, error, refresh } = useSession(sessionId);
 
   const {
     sessions,
@@ -70,16 +56,16 @@ export default function BookSessionScreen({
 
   const bookingMutation = useBookSession();
 
-  const [studentId, setStudentId] = useState('');
-  const [topic, setTopic] = useState('');
+  const [studentId, setStudentId] = useState("");
+  const [topic, setTopic] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
 
   const bookedSessionIds = new Set(
-    bookings.map((booking) => booking.session_id)
+    bookings.map((booking) => booking.session_id),
   );
 
-  const bookedSessions = sessions.filter(
-    (item) => bookedSessionIds.has(item.id)
+  const bookedSessions = sessions.filter((item) =>
+    bookedSessionIds.has(item.id),
   );
 
   const conflictingSession = session
@@ -108,13 +94,11 @@ export default function BookSessionScreen({
     const newErrors: FormErrors = {};
 
     if (!/^\d{10}$/.test(studentId)) {
-      newErrors.studentId =
-        'Student ID must be exactly 10 digits.';
+      newErrors.studentId = "Student ID must be exactly 10 digits.";
     }
 
     if (topic.trim().length < 5) {
-      newErrors.topic =
-        'Topic must be at least 5 characters.';
+      newErrors.topic = "Topic must be at least 5 characters.";
     }
 
     setErrors(newErrors);
@@ -137,32 +121,29 @@ export default function BookSessionScreen({
       });
 
       Alert.alert(
-        'Booking Successful',
+        "Booking Successful",
         `Your booking for ${session.subject} has been confirmed.`,
         [
           {
-            text: 'OK',
+            text: "OK",
             onPress: () => navigation.goBack(),
           },
         ],
-        { cancelable: false }
+        { cancelable: false },
       );
     } catch (bookingError) {
       Alert.alert(
-        'Booking Failed',
+        "Booking Failed",
         bookingError instanceof Error
           ? bookingError.message
-          : 'Unable to complete your booking. Please try again.'
+          : "Unable to complete your booking. Please try again.",
       );
     }
   };
 
   if (loading || sessionsLoading || bookingsLoading) {
     return (
-      <StatusView
-        status="loading"
-        title="Loading booking information..."
-      />
+      <StatusView status="loading" title="Loading booking information..." />
     );
   }
 
@@ -173,9 +154,7 @@ export default function BookSessionScreen({
           status="error"
           title="Unable to load booking information"
           message={
-            error?.message ??
-            sessionsError?.message ??
-            bookingsError?.message
+            error?.message ?? sessionsError?.message ?? bookingsError?.message
           }
           onRetry={handleRefresh}
         />
@@ -185,9 +164,7 @@ export default function BookSessionScreen({
           accessibilityRole="button"
           onPress={() => navigation.goBack()}
         >
-          <Text style={styles.cancelText}>
-            Cancel
-          </Text>
+          <Text style={styles.cancelText}>Cancel</Text>
         </Pressable>
       </View>
     );
@@ -196,18 +173,14 @@ export default function BookSessionScreen({
   if (!session) {
     return (
       <View style={styles.statusContainer}>
-        <Text style={styles.errorTitle}>
-          Session not found.
-        </Text>
+        <Text style={styles.errorTitle}>Session not found.</Text>
 
         <Pressable
           style={styles.retryButton}
           accessibilityRole="button"
           onPress={() => navigation.goBack()}
         >
-          <Text style={styles.buttonText}>
-            Go Back
-          </Text>
+          <Text style={styles.buttonText}>Go Back</Text>
         </Pressable>
       </View>
     );
@@ -216,63 +189,44 @@ export default function BookSessionScreen({
   return (
     <KeyboardAvoidingView
       style={styles.container}
-      behavior={
-        Platform.OS === 'ios' ? 'padding' : undefined
-      }
+      behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
       <ScrollView
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        <Text style={styles.title}>
-          Book a Session
-        </Text>
+        <Text style={styles.title}>Book a Session</Text>
 
         <View style={styles.sessionCard}>
-          <Text style={styles.label}>
-            Selected Session
-          </Text>
+          <Text style={styles.label}>Selected Session</Text>
 
-          <Text style={styles.subject}>
-            {session.subject}
-          </Text>
+          <Text style={styles.subject}>{session.subject}</Text>
 
-          <Text style={styles.description}>
-            {session.tutor}
-          </Text>
+          <Text style={styles.description}>{session.tutor}</Text>
 
           <Text style={styles.description}>
             {session.day} | {session.start_time} - {session.end_time}
           </Text>
 
-          <Text style={styles.description}>
-            {session.room}
-          </Text>
+          <Text style={styles.description}>{session.room}</Text>
         </View>
 
         {conflictingSession && (
           <View style={styles.conflictCard}>
             <View style={styles.conflictHeader}>
-              <Ionicons
-                name="warning-outline"
-                size={22}
-                color="#92400E"
-              />
+              <Ionicons name="warning-outline" size={22} color="#92400E" />
 
-              <Text style={styles.conflictTitle}>
-                Schedule Conflict
-              </Text>
+              <Text style={styles.conflictTitle}>Schedule Conflict</Text>
             </View>
 
             <Text style={styles.conflictMessage}>
-              This session overlaps with your booking
-              for {conflictingSession.subject}.
+              This session overlaps with your booking for{" "}
+              {conflictingSession.subject}.
             </Text>
 
             <Text style={styles.conflictSchedule}>
-              {conflictingSession.day} |{' '}
-              {conflictingSession.start_time} -{' '}
+              {conflictingSession.day} | {conflictingSession.start_time} -{" "}
               {conflictingSession.end_time}
             </Text>
 
@@ -283,9 +237,7 @@ export default function BookSessionScreen({
         )}
 
         <View style={styles.formCard}>
-          <Text style={styles.formTitle}>
-            Booking Information
-          </Text>
+          <Text style={styles.formTitle}>Booking Information</Text>
 
           <FormField
             label="Student ID"
@@ -312,16 +264,13 @@ export default function BookSessionScreen({
             style={({ pressed }) => [
               styles.button,
               pressed && styles.pressed,
-              bookingMutation.isPending &&
-                styles.disabledButton,
+              bookingMutation.isPending && styles.disabledButton,
             ]}
             onPress={handleSubmit}
             disabled={bookingMutation.isPending}
             accessibilityRole="button"
             accessibilityLabel={
-              conflictingSession
-                ? 'Book anyway'
-                : 'Confirm Booking'
+              conflictingSession ? "Book anyway" : "Confirm Booking"
             }
             accessibilityState={{
               disabled: bookingMutation.isPending,
@@ -330,21 +279,13 @@ export default function BookSessionScreen({
           >
             {bookingMutation.isPending ? (
               <View style={styles.loadingRow}>
-                <ActivityIndicator
-                  size="small"
-                  color={colors.white}
+                <ActivityIndicator size="small" color={colors.white} />
 
-                />
-
-                <Text style={styles.buttonText}>
-                  Booking...
-                </Text>
+                <Text style={styles.buttonText}>Booking...</Text>
               </View>
             ) : (
               <Text style={styles.buttonText}>
-                {conflictingSession
-                  ? 'Book anyway'
-                  : 'Confirm Booking'}
+                {conflictingSession ? "Book anyway" : "Confirm Booking"}
               </Text>
             )}
           </Pressable>
@@ -352,8 +293,7 @@ export default function BookSessionScreen({
           <Pressable
             style={[
               styles.cancelButton,
-              bookingMutation.isPending &&
-                styles.disabledButton,
+              bookingMutation.isPending && styles.disabledButton,
             ]}
             onPress={() => navigation.goBack()}
             disabled={bookingMutation.isPending}
@@ -362,9 +302,7 @@ export default function BookSessionScreen({
               disabled: bookingMutation.isPending,
             }}
           >
-            <Text style={styles.cancelText}>
-              Cancel
-            </Text>
+            <Text style={styles.cancelText}>Cancel</Text>
           </Pressable>
         </View>
       </ScrollView>
@@ -384,15 +322,15 @@ const styles = StyleSheet.create({
     flexGrow: 1,
   },
 
-title: {
-  fontSize: 26,
-  fontWeight: 'bold',
-  color: '#115E59',
-  marginBottom: 20,
-},
+  title: {
+    fontSize: 26,
+    fontWeight: "bold",
+    color: colors.primaryDark,
+    marginBottom: 20,
+  },
 
   sessionCard: {
-   backgroundColor: colors.surface,
+    backgroundColor: colors.surface,
     borderRadius: 16,
     padding: 20,
     marginBottom: 16,
@@ -400,13 +338,13 @@ title: {
 
   label: {
     fontSize: 14,
-    color: '#64748B',
+    color: "#64748B",
     marginBottom: 8,
   },
 
   subject: {
     fontSize: 22,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     color: colors.text,
     marginBottom: 8,
   },
@@ -418,64 +356,64 @@ title: {
   },
 
   conflictCard: {
-    backgroundColor: '#FFFBEB',
+    backgroundColor: "#FFFBEB",
     borderWidth: 1,
-    borderColor: '#FCD34D',
+    borderColor: "#FCD34D",
     borderRadius: 12,
     padding: 16,
     marginBottom: 16,
   },
 
   conflictHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 8,
     marginBottom: 8,
   },
 
   conflictTitle: {
     fontSize: 16,
-    fontWeight: 'bold',
-    color: '#92400E',
+    fontWeight: "bold",
+    color: "#92400E",
   },
 
   conflictMessage: {
     fontSize: 14,
-    color: '#92400E',
+    color: "#92400E",
     lineHeight: 21,
   },
 
   conflictSchedule: {
     fontSize: 14,
-    fontWeight: '600',
-    color: '#92400E',
+    fontWeight: "600",
+    color: "#92400E",
     marginVertical: 8,
   },
 
   formCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: "#FFFFFF",
     borderRadius: 16,
     padding: 20,
   },
 
-formTitle: {
-  fontSize: 20,
-  fontWeight: 'bold',
-  color: '#115E59',
-  marginBottom: 20,
-},
+  formTitle: {
+    fontSize: 20,
+    fontWeight: "bold",
+    color: colors.primaryDark,
+    marginBottom: 20,
+  },
 
   button: {
     backgroundColor: colors.primaryDark,
     padding: 16,
     borderRadius: 12,
-    alignItems: 'center',
+    alignItems: "center",
   },
 
   buttonText: {
-   color: colors.white,
+    color: colors.white,
     fontSize: 16,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
 
   pressed: {
@@ -487,41 +425,41 @@ formTitle: {
   },
 
   loadingRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
     gap: 10,
   },
 
   cancelButton: {
     padding: 16,
-    alignItems: 'center',
+    alignItems: "center",
     marginTop: 8,
   },
 
   cancelText: {
-    color: '#64748B',
+    color: "#64748B",
     fontSize: 15,
-    fontWeight: '600',
+    fontWeight: "600",
   },
 
   statusContainer: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#F1F5F9',
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#F1F5F9",
     padding: 24,
   },
 
   errorTitle: {
     fontSize: 20,
-    fontWeight: 'bold',
-    color: '#0F172A',
-    textAlign: 'center',
+    fontWeight: "bold",
+    color: "#0F172A",
+    textAlign: "center",
   },
 
   retryButton: {
-    backgroundColor: '#0F172A',
+    backgroundColor: "#0F172A",
     paddingHorizontal: 28,
     paddingVertical: 12,
     borderRadius: 10,
