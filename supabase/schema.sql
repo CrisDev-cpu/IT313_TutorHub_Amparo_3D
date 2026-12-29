@@ -72,3 +72,27 @@ on bookings
 for delete
 to authenticated
 using (auth.uid() = user_id);
+
+-- =========================================
+-- TABLE ACCESS PERMISSIONS
+-- =========================================
+
+revoke all privileges on table public.sessions
+from anon, authenticated;
+
+revoke all privileges on table public.bookings
+from anon, authenticated;
+
+grant usage on schema public
+to anon, authenticated;
+
+grant select on table public.sessions
+to anon, authenticated;
+
+grant select, insert, update, delete
+on table public.bookings
+to authenticated;
+
+grant usage, select
+on sequence public.bookings_id_seq
+to authenticated;
